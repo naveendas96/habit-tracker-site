@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Habits">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Habits</title>
+</head>
+<body>
+<div id="app">
+  <section id="login" hidden>
+    <h1>Habits</h1>
+    <p>Enter your passphrase. You only need to do this once per device.</p>
+    <form id="loginForm">
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Passphrase" required>
+      <button type="submit">Open</button>
+    </form>
+    <p id="loginErr" class="err"></p>
+  </section>
+
+  <main id="main" hidden>
+    <header>
+      <div><h1 id="title">Today</h1><div id="sub" class="muted"></div></div>
+      <div class="tabs">
+        <button id="tabToday" class="on">Today</button>
+        <button id="tabHist">History</button>
+        <button id="btnMenu" aria-label="Settings">⚙︎</button>
+      </div>
+    </header>
+    <div id="strip" aria-label="Days"></div>
+
+    <section id="viewToday">
+      <div class="ringwrap">
+        <svg id="rings" viewBox="0 0 220 220" role="img" aria-label="Progress rings"></svg>
+        <div class="ringcenter"><div id="bigpct">0%</div><div id="bigsub" class="muted"></div></div>
+      </div>
+      <div id="legend"></div>
+      <div id="cats"></div>
+    </section>
+
+    <section id="viewHist" hidden>
+      <div id="histStats" class="cards"></div>
+      <h2>Last 30 days</h2>
+      <svg id="bars" viewBox="0 0 330 120" preserveAspectRatio="none"></svg>
+      <h2>By category (30 days)</h2>
+      <div id="histCats"></div>
+      <h2>By habit</h2>
+      <div id="histHabits"></div>
+    </section>
+  </main>
+
+  <div id="sheet" hidden>
+    <div class="panel">
+      <div class="row between"><h2>Settings</h2><button id="closeSheet" class="ghost">Done</button></div>
+      <h3>Habits <span class="muted">(add or archive; bots can do this too)</span></h3>
+      <div id="manageList"></div>
+      <form id="addForm" class="addform">
+        <input id="newName" placeholder="New habit, e.g. Read 10 pages" required>
+        <input id="newEmoji" placeholder="🙂" maxlength="4" class="emoji">
+        <select id="newCat"></select>
+        <div id="newDays" class="daychips"></div>
+        <button type="submit">Add habit</button>
+      </form>
+      <h3>Data</h3>
+      <button id="btnCsv" class="ghost">Download data (CSV for Excel)</button>
+      <h3>Account</h3>
+      <form id="pwForm" class="addform">
+        <input id="newPass" type="password" placeholder="New passphrase (min 12 chars)" minlength="12" autocomplete="new-password">
+        <button type="submit">Change passphrase</button>
+      </form>
+      <button id="btnOut" class="ghost">Sign out on this device</button>
+      <p id="sheetMsg" class="muted"></p>
+    </div>
+  </div>
+</div>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
