@@ -116,7 +116,8 @@ function renderHist() {
   const catRows = cats.map(c => { let T = 0, D = 0; days.forEach(d => { const s = stat(d, c.id); T += s.t; D += s.d; }); const p = T ? Math.round(D/T*100) : 0;
     return `<div class="hrow"><div class="top"><span>${c.emoji} ${esc(c.name)}</span><b>${p}%</b></div><div class="pbar"><i style="width:${p}%;background:${c.color}"></i></div></div>`; });
   $('histCats').innerHTML = catRows.join('');
-  $('histHabits').innerHTML = habits.filter(h => h.active).map(h => {
+  const ord = h => cats.findIndex(c => c.id === h.category_id) * 1000 + h.sort;
+  $('histHabits').innerHTML = habits.filter(h => h.active).sort((x, y) => ord(x) - ord(y)).map(h => {
     let T = 0, D = 0; const cells = days.map(d => { if (!isSched(h, d)) return '<i></i>'; T++; if (isDone(h, d)) { D++; return '<i class="on"></i>'; } return '<i class="miss"></i>'; }).join('');
     const sk = streaks(h), c = cats.find(c => c.id === h.category_id);
     return `<div class="hrow"><div class="top"><span>${h.emoji||''} ${esc(h.name)}</span><b>${T ? Math.round(D/T*100) : 0}%</b></div><div class="meta">${esc(c?.name||'')} · streak ${sk.cur} · best ${sk.best} · ${D}/${T} in 30 days</div><div class="mini">${cells}</div></div>`;
